@@ -1,0 +1,312 @@
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --soft-bg: #f1f5f9;
+  --ease-slow: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  margin: 0;
+  padding: 20px 14px;
+}
+
+/* Encabezado centrado */
+header {
+  max-width: 860px;
+  margin: 0 auto 18px;
+  text-align: center;
+}
+
+header h1 {
+  color: var(--primary);
+  font-size: 1.75rem;
+  margin: 0 0 8px;
+}
+
+header p {
+  margin: 6px auto;
+  max-width: 740px;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+header p b {
+  color: var(--text);
+}
+
+hr {
+  max-width: 860px;
+  margin: 16px auto;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Indicador del paso actual */
+#wizard-progress {
+  max-width: 860px;
+  margin: 0 auto 16px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 0.98rem;
+}
+
+/* Contenedor principal del formulario */
+form {
+  max-width: 860px;
+  margin: 0 auto;
+  background-color: var(--card-bg);
+  padding: 26px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+fieldset.wizard-step {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 0;
+  text-align: left;
+}
+
+fieldset.wizard-step legend {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.08rem;
+  padding: 0 10px;
+  text-align: left;
+}
+
+fieldset.wizard-step > p {
+  margin: 0 0 16px;
+  text-align: left;
+}
+
+fieldset.wizard-step > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Etiquetas y textos de pregunta */
+label,
+fieldset.wizard-step > p > span:first-child {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+/* Opciones con checkbox alineadas a la izquierda */
+fieldset.wizard-step > p > label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+  margin: 6px 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* Campos de texto, número, archivo y textarea */
+input[type="text"],
+input[type="number"],
+input[type="file"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text);
+  background-color: #ffffff;
+}
+
+input[type="file"] {
+  padding: 8px;
+  background-color: var(--soft-bg);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+/* Cuadraditos redondos para casillas */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin: 0;
+  border: 2px solid #94a3b8;
+  border-radius: 6px;
+  background-color: #ffffff;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease-slow),
+    border-color 0.25s var(--ease-slow);
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--primary);
+  background-color: #eff6ff;
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+input[type="checkbox"]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  transition: transform 0.25s var(--ease-slow);
+  box-shadow: inset 10px 10px #ffffff;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+/* Tabla de equipos (Punto 5.3) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 18px;
+  font-size: 0.9rem;
+  background-color: #ffffff;
+}
+
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: var(--soft-bg);
+  font-weight: 700;
+}
+
+td input[type="text"],
+td input[type="number"] {
+  margin-top: 0;
+  padding: 6px 8px;
+  font-size: 0.88rem;
+}
+
+/* Botones de navegación del wizard */
+#wizard-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+#wizard-nav button {
+  padding: 11px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+#btn-prev {
+  background-color: var(--soft-bg);
+  color: var(--text);
+}
+
+#btn-prev:hover:not(:disabled) {
+  background-color: #e2e8f0;
+}
+
+#btn-prev:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#btn-next,
+#btn-submit {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  margin-left: auto;
+}
+
+#btn-next:hover,
+#btn-submit:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Adaptación para pantallas móviles */
+@media (max-width: 640px) {
+  body {
+    padding: 12px 10px;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+  }
+
+  form {
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  fieldset.wizard-step {
+    padding: 14px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #wizard-nav {
+    flex-direction: column;
+  }
+
+  #wizard-nav button {
+    width: 100%;
+    margin-left: 0;
+  }
+}
