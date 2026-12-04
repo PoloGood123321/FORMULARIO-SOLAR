@@ -3,1960 +3,724 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SOLAR</title>
-  <style>
-    :root {
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --soft-bg: #f1f5f9;
-      --q-bg: #f8fafc;
-      --ease-slow: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      margin: 0;
-      padding: 20px;
-    }
-
-    .form-container {
-      max-width: 920px;
-      margin: 0 auto;
-      background-color: var(--card-bg);
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    }
-
-    header {
-      margin-bottom: 24px;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 16px;
-    }
-
-    h1 {
-      color: var(--primary);
-      font-size: 1.8rem;
-      margin-bottom: 8px;
-    }
-
-    .intro-text {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin: 0;
-    }
-
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-    .btn-tool {
-      background: var(--soft-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.25s ease;
-    }
-
-    .btn-tool:hover {
-      background: #e2e8f0;
-    }
-
-    /* Acordeón de sección */
-    .accordion-section {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 20px;
-      background-color: #fff;
-      overflow: hidden;
-    }
-
-    .accordion-trigger {
-      width: 100%;
-      background: var(--soft-bg);
-      border: none;
-      padding: 15px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--primary);
-      cursor: pointer;
-      text-align: left;
-      transition: background-color 0.35s var(--ease-slow);
-    }
-
-    .accordion-trigger:hover {
-      background: #e2e8f0;
-    }
-
-    .chevron {
-      font-size: 1.1rem;
-      line-height: 1;
-      transition: transform 0.75s var(--ease-slow);
-      flex-shrink: 0;
-    }
-
-    .accordion-trigger[aria-expanded="true"] .chevron {
-      transform: rotate(180deg);
-    }
-
-    /* Contenedor desplegable lento */
-    .smooth-collapse {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transition:
-        grid-template-rows 0.75s var(--ease-slow),
-        opacity 0.6s var(--ease-slow);
-    }
-
-    .smooth-collapse.is-open {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-
-    .smooth-collapse-inner {
-      overflow: hidden;
-      min-height: 0;
-    }
-
-    .section-body {
-      padding: 18px 20px;
-    }
-
-    .sub-heading {
-      margin: 18px 0 10px;
-      font-size: 0.98rem;
-      color: var(--primary);
-    }
-
-    /* Cada pregunta desplegable */
-    .question-card {
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      background: #fff;
-      overflow: hidden;
-    }
-
-    .question-trigger {
-      width: 100%;
-      background: var(--q-bg);
-      border: none;
-      padding: 12px 15px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      text-align: left;
-      transition: background-color 0.3s var(--ease-slow);
-    }
-
-    .question-trigger:hover {
-      background: #eef2f6;
-    }
-
-    .question-body {
-      padding: 14px 15px;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    .conditional-box {
-      margin-top: 10px;
-      padding-left: 12px;
-      border-left: 3px solid var(--primary);
-    }
-
-    input[type="text"],
-    input[type="number"],
-    input[type="file"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.95rem;
-      box-sizing: border-box;
-      font-family: inherit;
-    }
-
-    input[type="text"]:focus,
-    input[type="number"]:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-
-    .checkbox-group, .radio-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .option-label {
-      display: flex;
-      align-items: center;
-      font-weight: normal;
-      cursor: pointer;
-      font-size: 0.94rem;
-      gap: 10px;
-    }
-
-    /* Cuadraditos redondos para checkboxes y radios */
-    input[type="checkbox"],
-    input[type="radio"] {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 20px;
-      height: 20px;
-      min-width: 20px;
-      border: 2px solid #94a3b8;
-      border-radius: 6px;
-      background-color: #ffffff;
-      display: inline-grid;
-      place-content: center;
-      cursor: pointer;
-      margin: 0;
-      transition:
-        background-color 0.25s var(--ease-slow),
-        border-color 0.25s var(--ease-slow),
-        transform 0.25s var(--ease-slow),
-        box-shadow 0.25s var(--ease-slow);
-    }
-
-    input[type="checkbox"]:hover,
-    input[type="radio"]:hover {
-      border-color: var(--primary);
-      background-color: #eff6ff;
-    }
-
-    input[type="checkbox"]:focus-visible,
-    input[type="radio"]:focus-visible {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
-    }
-
-    input[type="checkbox"]::before {
-      content: "";
-      width: 10px;
-      height: 10px;
-      transform: scale(0);
-      transition: transform 0.25s var(--ease-slow);
-      box-shadow: inset 10px 10px #ffffff;
-      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
-    }
-
-    input[type="radio"]::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 3px;
-      transform: scale(0);
-      background-color: #ffffff;
-      transition: transform 0.25s var(--ease-slow);
-    }
-
-    input[type="checkbox"]:checked,
-    input[type="radio"]:checked {
-      background-color: var(--primary);
-      border-color: var(--primary);
-    }
-
-    input[type="checkbox"]:checked::before,
-    input[type="radio"]:checked::before {
-      transform: scale(1);
-    }
-
-    .table-responsive {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-
-    th, td {
-      border: 1px solid var(--border);
-      padding: 8px;
-      text-align: left;
-    }
-
-    th {
-      background-color: var(--soft-bg);
-    }
-
-    td input[type="text"], td input[type="number"], td select {
-      padding: 6px;
-    }
-
-    .btn-submit {
-      background-color: var(--primary);
-      color: white;
-      border: none;
-      padding: 14px 28px;
-      font-size: 1rem;
-      font-weight: 600;
-      border-radius: 6px;
-      cursor: pointer;
-      width: 100%;
-      transition: background-color 0.25s ease;
-      margin-top: 8px;
-    }
-
-    .btn-submit:hover {
-      background-color: var(--primary-hover);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .smooth-collapse,
-      .chevron,
-      .accordion-trigger,
-      .question-trigger,
-      input[type="checkbox"],
-      input[type="radio"],
-      input[type="checkbox"]::before,
-      input[type="radio"]::before {
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  <title>Cuestionario de Levantamiento Técnico - Sistema Solar</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="form-container">
-    <header>
-      <h1>FORMULARIO SOLAR</h1>
-      <p><strong>Sistema de Energía Solar para Residencias y Pequeños Comercios</strong></p>
-      <p class="intro-text">Por favor responda con la mayor cantidad de detalle posible. Esta información nos permite dimensionar el sistema, analizar el cuadro de cargas y preparar una cotización preliminar sin necesidad de visita inicial.</p>
-    </header>
+  <header align="center">
+    <h1>COTIZACION SOLAR</h1>
+    <p><b>Sistema de Energía Solar para Residencias y Pequeños Comercios</b></p>
+    <p>Por favor responda con la mayor cantidad de detalle posible. Esta información nos permite dimensionar el sistema, analizar el cuadro de cargas y preparar una cotización preliminar sin necesidad de visita inicial.</p>
+  </header>
 
-    <div class="toolbar">
-      <button type="button" class="btn-tool" id="expand-all">Desplegar todo</button>
-      <button type="button" class="btn-tool" id="collapse-all">Plegar todo</button>
+  <hr>
+
+  <p id="wizard-progress" align="center">Punto 1 de 10: 1. INFORMACIÓN GENERAL DEL CLIENTE</p>
+
+  <form action="#" method="POST" enctype="multipart/form-data">
+
+    <!-- PUNTO 1 -->
+    <fieldset class="wizard-step" data-step="0">
+      <legend>1. INFORMACIÓN GENERAL DEL CLIENTE</legend>
+
+      <p>
+        <label for="nombre">1.1. ¿Cuál es su nombre completo?</label><br>
+        <input type="text" id="nombre" name="1.1. ¿Cuál es su nombre completo?" required>
+      </p>
+
+      <p>
+        <label for="ubicacion">¿En qué ciudad y municipio se encuentra ubicada la propiedad?</label><br>
+        <input type="text" id="ubicacion" name="1.2. ¿En qué ciudad y municipio se encuentra ubicada la propiedad?" required>
+      </p>
+
+      <p>
+        <label for="direccion">1.3. ¿Cuál es la dirección o ubicación aproximada del lugar donde desea instalar el sistema solar?</label><br>
+        <input type="text" id="direccion" name="1.3. ¿Cuál es la dirección o ubicación aproximada del lugar donde desea instalar el sistema solar?">
+      </p>
+
+      <p>
+        <span>1.4. ¿El inmueble es?</span><br>
+        <label><input type="checkbox" name="¿El inmueble es?" value="Casa"> Casa</label><br>
+        <label><input type="checkbox" name="¿El inmueble es?" value="Apartamento"> Apartamento</label><br>
+        <label><input type="checkbox" name="¿El inmueble es?" value="Finca o casa campestre"> Finca o casa campestre</label><br>
+        <label><input type="checkbox" name="¿El inmueble es?" value="Local comercial"> Local comercial</label><br>
+        <label><input type="checkbox" name="¿El inmueble es?" value="Bodega"> Bodega</label><br>
+        <label><input type="checkbox" name="¿El inmueble es?" value="Espacio abierto o terreno disponible"> Espacio abierto o terreno disponible</label><br>
+        <label><input type="checkbox" name="¿El inmueble es?" value="Otro"> Otro:</label>
+        <input type="text" name="1.4. ¿El inmueble es? - Otro" placeholder="Especifique">
+      </p>
+
+      <p>
+        <span>1.5. ¿El inmueble es propio o arrendado?</span><br>
+        <label><input type="checkbox" name="1.5. ¿El inmueble es propio o arrendado?" value="Propio"> Propio</label><br>
+        <label><input type="checkbox" name="1.5. ¿El inmueble es propio o arrendado?" value="Arrendado"> Arrendado</label>
+      </p>
+
+      <p>
+        <span>1.6. ¿Es una construcción terminada o todavía está en construcción?</span><br>
+        <label><input type="checkbox" name="1.6. ¿Es una construcción terminada o todavía está en construcción?" value="Terminada"> Terminada</label><br>
+        <label><input type="checkbox" name="1.6. ¿Es una construcción terminada o todavía está en construcción?" value="En construcción"> En construcción</label>
+      </p>
+
+      <p>
+        <label for="personas">1.7. ¿Cuántas personas habitan o utilizan normalmente el inmueble? (Número de personas)</label><br>
+        <input type="number" id="personas" name="1.7. ¿Cuántas personas habitan o utilizan normalmente el inmueble?" min="1">
+      </p>
+    </fieldset>
+
+    <!-- PUNTO 2 -->
+    <fieldset class="wizard-step" data-step="1" hidden>
+      <legend>2. OBJETIVO DE INSTALAR ENERGÍA SOLAR</legend>
+      <p>Esta es una de las partes más importantes de la asesoría.</p>
+
+      <p>
+        <span>2.1. ¿Cuál es el principal motivo por el que desea instalar paneles solares? (Puede marcar varias)</span><br>
+        <label><input type="checkbox" name="2.1. ¿Cuál es el principal motivo por el que desea instalar paneles solares?" value="Reducir el valor de la factura de energía"> Reducir el valor de la factura de energía</label><br>
+        <label><input type="checkbox" name="2.1. ¿Cuál es el principal motivo por el que desea instalar paneles solares?" value="Tener electricidad cuando se vaya el servicio de energía convencional"> Tener electricidad cuando se vaya el servicio de energía convencional</label><br>
+        <label><input type="checkbox" name="2.1. ¿Cuál es el principal motivo por el que desea instalar paneles solares?" value="Tener independencia de la red eléctrica"> Tener independencia de la red eléctrica</label><br>
+        <label><input type="checkbox" name="2.1. ¿Cuál es el principal motivo por el que desea instalar paneles solares?" value="Alimentar equipos específicos que consumen mucha energía"> Alimentar equipos específicos que consumen mucha energía</label><br>
+        <label><input type="checkbox" name="2.1. ¿Cuál es el principal motivo por el que desea instalar paneles solares?" value="Contar con energía en un terreno o espacio donde no llega la red eléctrica"> Contar con energía en un terreno o espacio donde no llega la red eléctrica</label><br>
+        <label><input type="checkbox" name="2.1. ¿Cuál es el principal motivo por el que desea instalar paneles solares?" value="Una combinación de las anteriores"> Una combinación de las anteriores</label>
+      </p>
+
+      <p>
+        <span>2.2. ¿Desea que el sistema solar funcione únicamente durante el día o también durante la noche?</span><br>
+        <label><input type="checkbox" name="2.2. ¿Desea que el sistema solar funcione únicamente durante el día o también durante la noche?" value="Solo durante el día"> Solo durante el día</label><br>
+        <label><input type="checkbox" name="2.2. ¿Desea que el sistema solar funcione únicamente durante el día o también durante la noche?" value="Día y noche (con baterías)"> Día y noche (con baterías)</label>
+      </p>
+
+      <p>
+        <span>2.3. ¿Necesita que los equipos sigan funcionando automáticamente cuando se interrumpa el servicio eléctrico?</span><br>
+        <label><input type="checkbox" name="2.3. ¿Necesita que los equipos sigan funcionando automáticamente cuando se interrumpa el servicio eléctrico?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="2.3. ¿Necesita que los equipos sigan funcionando automáticamente cuando se interrumpa el servicio eléctrico?" value="No"> No</label>
+      </p>
+
+      <p>
+        <span>2.4. Cuando se vaya la energía de la red, ¿desea mantener funcionando toda la vivienda o solamente algunos equipos esenciales?</span><br>
+        <label><input type="checkbox" name="2.4. Cuando se vaya la energía de la red, ¿desea mantener funcionando toda la vivienda o solamente algunos equipos esenciales?" value="Toda la vivienda"> Toda la vivienda</label><br>
+        <label><input type="checkbox" name="2.4. Cuando se vaya la energía de la red, ¿desea mantener funcionando toda la vivienda o solamente algunos equipos esenciales?" value="Solo equipos esenciales"> Solo equipos esenciales</label><br>
+        <label for="equipos-esenciales-2-4">Especifique si es solo algunos:</label><br>
+        <input type="text" id="equipos-esenciales-2-4" name="2.4. Especifique si es solo algunos">
+      </p>
+
+      <p>
+        <span>2.5. ¿Qué tanta importancia tiene para usted tener autonomía energética?</span><br>
+        <label><input type="checkbox" name="2.5. ¿Qué tanta importancia tiene para usted tener autonomía energética?" value="Muy alta (prioridad principal)"> Muy alta (prioridad principal)</label><br>
+        <label><input type="checkbox" name="2.5. ¿Qué tanta importancia tiene para usted tener autonomía energética?" value="Alta"> Alta</label><br>
+        <label><input type="checkbox" name="2.5. ¿Qué tanta importancia tiene para usted tener autonomía energética?" value="Media"> Media</label><br>
+        <label><input type="checkbox" name="2.5. ¿Qué tanta importancia tiene para usted tener autonomía energética?" value="Baja (principalmente ahorro)"> Baja (principalmente ahorro)</label>
+      </p>
+
+      <p>
+        <span>2.6. ¿Está buscando reducir al máximo su factura o realizar una inversión inicial moderada con un ahorro progresivo?</span><br>
+        <label><input type="checkbox" name="2.6. ¿Está buscando reducir al máximo su factura o realizar una inversión inicial moderada con un ahorro progresivo?" value="Reducir al máximo la factura (inversión mayor)"> Reducir al máximo la factura (inversión mayor)</label><br>
+        <label><input type="checkbox" name="2.6. ¿Está buscando reducir al máximo su factura o realizar una inversión inicial moderada con un ahorro progresivo?" value="Inversión inicial moderada con ahorro progresivo"> Inversión inicial moderada con ahorro progresivo</label><br>
+        <label><input type="checkbox" name="2.6. ¿Está buscando reducir al máximo su factura o realizar una inversión inicial moderada con un ahorro progresivo?" value="Aún no lo tengo claro"> Aún no lo tengo claro</label>
+      </p>
+    </fieldset>
+
+    <!-- PUNTO 3 -->
+    <fieldset class="wizard-step" data-step="2" hidden>
+      <legend>3. TIPO DE SISTEMA SOLAR QUE DESEA INSTALAR</legend>
+
+      <p><b>Sistema conectado a la red (On-Grid)</b></p>
+      <p>
+        <span>3.1. ¿Su prioridad es reducir el consumo de energía facturado por la empresa prestadora del servicio?</span><br>
+        <label><input type="checkbox" name="3.1. ¿Su prioridad es reducir el consumo de energía facturado por la empresa prestadora del servicio?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="3.1. ¿Su prioridad es reducir el consumo de energía facturado por la empresa prestadora del servicio?" value="No"> No</label>
+      </p>
+      <p>
+        <span>3.2. ¿Está de acuerdo con que el sistema deje de suministrar energía durante un apagón, si no cuenta con respaldo adicional?</span><br>
+        <label><input type="checkbox" name="3.2. ¿Está de acuerdo con que el sistema deje de suministrar energía durante un apagón, si no cuenta con respaldo adicional?" value="Sí, lo acepto"> Sí, lo acepto</label><br>
+        <label><input type="checkbox" name="3.2. ¿Está de acuerdo con que el sistema deje de suministrar energía durante un apagón, si no cuenta con respaldo adicional?" value="No, necesito respaldo"> No, necesito respaldo</label>
+      </p>
+
+      <p><b>Sistema aislado (Off-Grid)</b></p>
+      <p>
+        <span>3.3. ¿Necesita que la propiedad funcione sin conexión a la red eléctrica?</span><br>
+        <label><input type="checkbox" name="3.3. ¿Necesita que la propiedad funcione sin conexión a la red eléctrica?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="3.3. ¿Necesita que la propiedad funcione sin conexión a la red eléctrica?" value="No"> No</label>
+      </p>
+      <p>
+        <span>3.4. ¿Desea almacenar energía en baterías para utilizarla durante la noche y en días de baja generación solar?</span><br>
+        <label><input type="checkbox" name="3.4. ¿Desea almacenar energía en baterías para utilizarla durante la noche y en días de baja generación solar?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="3.4. ¿Desea almacenar energía en baterías para utilizarla durante la noche y en días de baja generación solar?" value="No"> No</label>
+      </p>
+
+      <p><b>Sistema híbrido</b></p>
+      <p>
+        <span>3.5. ¿Desea ahorrar en la factura y, al mismo tiempo, tener baterías para contar con electricidad cuando falle la red?</span><br>
+        <label><input type="checkbox" name="3.5. ¿Desea ahorrar en la factura y, al mismo tiempo, tener baterías para contar con electricidad cuando falle la red?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="3.5. ¿Desea ahorrar en la factura y, al mismo tiempo, tener baterías para contar con electricidad cuando falle la red?" value="No"> No</label>
+      </p>
+      <p>
+        <span>3.6. ¿Le interesa tener respaldo automático para determinados circuitos de la vivienda?</span><br>
+        <label><input type="checkbox" name="3.6. ¿Le interesa tener respaldo automático para determinados circuitos de la vivienda?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="3.6. ¿Le interesa tener respaldo automático para determinados circuitos de la vivienda?" value="No"> No</label>
+      </p>
+
+      <p><b>Otras preguntas importantes</b></p>
+      <p>
+        <span>3.7. ¿Actualmente tiene servicio de energía eléctrica?</span><br>
+        <label><input type="checkbox" name="3.7. ¿Actualmente tiene servicio de energía eléctrica?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="3.7. ¿Actualmente tiene servicio de energía eléctrica?" value="No"> No</label>
+      </p>
+
+      <p>
+        <label for="empresa-energia">3.8. ¿Qué empresa le suministra la energía?</label><br>
+        <input type="text" id="empresa-energia" name="3.8. ¿Qué empresa le suministra la energía?">
+      </p>
+
+      <p>
+        <span>3.9. ¿Tiene contador o medidor bidireccional?</span><br>
+        <label><input type="checkbox" name="3.9. ¿Tiene contador o medidor bidireccional?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="3.9. ¿Tiene contador o medidor bidireccional?" value="No"> No</label><br>
+        <label><input type="checkbox" name="3.9. ¿Tiene contador o medidor bidireccional?" value="No lo sé"> No lo sé</label>
+      </p>
+
+      <p>
+        <span>3.10. ¿Su instalación eléctrica es monofásica, bifásica o trifásica?</span><br>
+        <label><input type="checkbox" name="3.10. ¿Su instalación eléctrica es monofásica, bifásica o trifásica?" value="Monofásica"> Monofásica</label><br>
+        <label><input type="checkbox" name="3.10. ¿Su instalación eléctrica es monofásica, bifásica o trifásica?" value="Bifásica"> Bifásica</label><br>
+        <label><input type="checkbox" name="3.10. ¿Su instalación eléctrica es monofásica, bifásica o trifásica?" value="Trifásica"> Trifásica</label><br>
+        <label><input type="checkbox" name="3.10. ¿Su instalación eléctrica es monofásica, bifásica o trifásica?" value="No lo sé (se puede verificar)"> No lo sé (se puede verificar)</label>
+      </p>
+
+      <p>
+        <span>3.11. ¿Desea que los excedentes de energía solar puedan entregarse a la red eléctrica, si la configuración y las condiciones de conexión lo permiten?</span><br>
+        <label><input type="checkbox" name="3.11. ¿Desea que los excedentes de energía solar puedan entregarse a la red eléctrica, si la configuración y las condiciones de conexión lo permiten?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="3.11. ¿Desea que los excedentes de energía solar puedan entregarse a la red eléctrica, si la configuración y las condiciones de conexión lo permiten?" value="No"> No</label><br>
+        <label><input type="checkbox" name="3.11. ¿Desea que los excedentes de energía solar puedan entregarse a la red eléctrica, si la configuración y las condiciones de conexión lo permiten?" value="Me interesa pero no estoy seguro"> Me interesa pero no estoy seguro</label>
+      </p>
+    </fieldset>
+
+    <!-- PUNTO 4 -->
+    <fieldset class="wizard-step" data-step="3" hidden>
+      <legend>4. INFORMACIÓN SOBRE EL CONSUMO DE ENERGÍA</legend>
+      <p>Recomendación: Si es posible, comparta las últimas 6 o 12 facturas. El valor en pesos ayuda a conocer el gasto, pero el consumo en kWh es fundamental para dimensionar el sistema.</p>
+
+      <p>
+        <label for="pago-mes">4.1. ¿Cuánto paga aproximadamente de energía al mes? ($)</label><br>
+        <input type="number" id="pago-mes" name="4.1. ¿Cuánto paga aproximadamente de energía al mes? ($)">
+      </p>
+
+      <p>
+        <label for="historial-facturas">4.2. ¿Cuánto ha sido el valor de sus últimas facturas? (indique rango o valores aproximados)</label><br>
+        <input type="text" id="historial-facturas" name="4.2. ¿Cuánto ha sido el valor de sus últimas facturas?">
+      </p>
+
+      <p>
+        <label for="kwh-mes">4.3. ¿Cuántos kWh consume mensualmente? (aparecen en la factura) (kWh / mes)</label><br>
+        <input type="number" id="kwh-mes" name="4.3. ¿Cuántos kWh consume mensualmente? (kWh / mes)">
+      </p>
+
+      <p>
+        <span>4.4. ¿Puede compartir una fotografía de su última factura de energía?</span><br>
+        <label><input type="checkbox" name="4.4. ¿Puede compartir una fotografía de su última factura de energía?" value="Sí, la enviaré por WhatsApp / correo"> Sí, la enviaré por WhatsApp / correo</label><br>
+        <label><input type="checkbox" name="4.4. ¿Puede compartir una fotografía de su última factura de energía?" value="No por el momento"> No por el momento</label><br>
+        <label for="factura-archivo">Adjuntar factura (opcional):</label><br>
+        <input type="file" id="factura-archivo" name="4.4. Adjuntar factura" accept="image/*,.pdf">
+      </p>
+
+      <p>
+        <span>4.5. ¿El consumo es constante durante todo el año o aumenta en determinadas temporadas?</span><br>
+        <label><input type="checkbox" name="4.5. ¿El consumo es constante durante todo el año o aumenta en determinadas temporadas?" value="Constante todo el año"> Constante todo el año</label><br>
+        <label><input type="checkbox" name="4.5. ¿El consumo es constante durante todo el año o aumenta en determinadas temporadas?" value="Aumenta en temporada de calor (aires)"> Aumenta en temporada de calor (aires)</label><br>
+        <label><input type="checkbox" name="4.5. ¿El consumo es constante durante todo el año o aumenta en determinadas temporadas?" value="Aumenta en otras temporadas"> Aumenta en otras temporadas:</label>
+        <input type="text" name="4.5. Aumenta en otras temporadas (detalle)" placeholder="Especifique">
+      </p>
+
+      <p>
+        <span>4.6. ¿Durante qué horario consume más energía?</span><br>
+        <label><input type="checkbox" name="4.6. ¿Durante qué horario consume más energía?" value="Mañana"> Mañana</label><br>
+        <label><input type="checkbox" name="4.6. ¿Durante qué horario consume más energía?" value="Tarde"> Tarde</label><br>
+        <label><input type="checkbox" name="4.6. ¿Durante qué horario consume más energía?" value="Noche"> Noche</label><br>
+        <label><input type="checkbox" name="4.6. ¿Durante qué horario consume más energía?" value="Todo el día de forma similar"> Todo el día de forma similar</label>
+      </p>
+
+      <p>
+        <span>4.7. ¿Tiene pensado adquirir nuevos equipos eléctricos próximamente?</span><br>
+        <label><input type="checkbox" name="4.7. ¿Tiene pensado adquirir nuevos equipos eléctricos próximamente?" value="No"> No</label><br>
+        <label><input type="checkbox" name="4.7. ¿Tiene pensado adquirir nuevos equipos eléctricos próximamente?" value="Sí"> Sí:</label>
+        <input type="text" name="4.7. Nuevos equipos próximamente (detalle)" placeholder="Especifique">
+      </p>
+    </fieldset>
+
+    <!-- PUNTO 5 -->
+    <fieldset class="wizard-step" data-step="4" hidden>
+      <legend>5. EQUIPOS ELÉCTRICOS QUE DESEA ALIMENTAR</legend>
+      <p>Esta sección es fundamental para determinar la capacidad del inversor, la cantidad de paneles y, especialmente, el almacenamiento en baterías.</p>
+
+      <p>
+        <label for="equipos-desea-alimentar">5.1. ¿Qué equipos eléctricos desea alimentar con energía solar?</label><br>
+        <textarea id="equipos-desea-alimentar" name="5.1. ¿Qué equipos eléctricos desea alimentar con energía solar?" rows="3"></textarea>
+      </p>
+
+      <p>
+        <span>5.2. ¿Desea alimentar todos los equipos de la vivienda o solamente algunos?</span><br>
+        <label><input type="checkbox" name="5.2. ¿Desea alimentar todos los equipos de la vivienda o solamente algunos?" value="Todos los equipos"> Todos los equipos</label><br>
+        <label><input type="checkbox" name="5.2. ¿Desea alimentar todos los equipos de la vivienda o solamente algunos?" value="Solo algunos (especificar abajo)"> Solo algunos (especificar abajo)</label>
+      </p>
+
+      <p><span>5.3. ¿Cuántas unidades tiene de cada equipo? / ¿Cuántas horas al día permanece encendido cada equipo? / ¿Funcionan de día, noche o ambos? Complete la tabla siguiente con la mayor precisión posible:</span></p>
+
+      <table border="1" cellpadding="6" cellspacing="0" width="100%">
+        <thead>
+          <tr>
+            <th>Equipo eléctrico</th>
+            <th>Cantidad</th>
+            <th>Potencia (W)</th>
+            <th>Horas/día</th>
+            <th>Día / Noche</th>
+            <th>¿Esencial?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Nevera</td>
+            <td><input type="number" name="5.3. Nevera - Cantidad"></td>
+            <td><input type="number" name="5.3. Nevera - Potencia (W)"></td>
+            <td><input type="number" name="5.3. Nevera - Horas/día"></td>
+            <td><input type="text" name="5.3. Nevera - Día / Noche"></td>
+            <td align="center"><input type="checkbox" name="5.3. Nevera - ¿Esencial?" value="Sí"></td>
+          </tr>
+          <tr>
+            <td>Aire acondicionado</td>
+            <td><input type="number" name="5.3. Aire acondicionado - Cantidad"></td>
+            <td><input type="number" name="5.3. Aire acondicionado - Potencia (W)"></td>
+            <td><input type="number" name="5.3. Aire acondicionado - Horas/día"></td>
+            <td><input type="text" name="5.3. Aire acondicionado - Día / Noche"></td>
+            <td align="center"><input type="checkbox" name="5.3. Aire acondicionado - ¿Esencial?" value="Sí"></td>
+          </tr>
+          <tr>
+            <td>Televisor</td>
+            <td><input type="number" name="5.3. Televisor - Cantidad"></td>
+            <td><input type="number" name="5.3. Televisor - Potencia (W)"></td>
+            <td><input type="number" name="5.3. Televisor - Horas/día"></td>
+            <td><input type="text" name="5.3. Televisor - Día / Noche"></td>
+            <td align="center"><input type="checkbox" name="5.3. Televisor - ¿Esencial?" value="Sí"></td>
+          </tr>
+          <tr>
+            <td>Ventiladores</td>
+            <td><input type="number" name="5.3. Ventiladores - Cantidad"></td>
+            <td><input type="number" name="5.3. Ventiladores - Potencia (W)"></td>
+            <td><input type="number" name="5.3. Ventiladores - Horas/día"></td>
+            <td><input type="text" name="5.3. Ventiladores - Día / Noche"></td>
+            <td align="center"><input type="checkbox" name="5.3. Ventiladores - ¿Esencial?" value="Sí"></td>
+          </tr>
+          <tr>
+            <td>Iluminación LED</td>
+            <td><input type="number" name="5.3. Iluminación LED - Cantidad"></td>
+            <td><input type="number" name="5.3. Iluminación LED - Potencia (W)"></td>
+            <td><input type="number" name="5.3. Iluminación LED - Horas/día"></td>
+            <td><input type="text" name="5.3. Iluminación LED - Día / Noche"></td>
+            <td align="center"><input type="checkbox" name="5.3. Iluminación LED - ¿Esencial?" value="Sí"></td>
+          </tr>
+          <tr>
+            <td>Lavadora</td>
+            <td><input type="number" name="5.3. Lavadora - Cantidad"></td>
+            <td><input type="number" name="5.3. Lavadora - Potencia (W)"></td>
+            <td><input type="number" name="5.3. Lavadora - Horas/día"></td>
+            <td><input type="text" name="5.3. Lavadora - Día / Noche"></td>
+            <td align="center"><input type="checkbox" name="5.3. Lavadora - ¿Esencial?" value="Sí"></td>
+          </tr>
+          <tr>
+            <td>Computadores</td>
+            <td><input type="number" name="5.3. Computadores - Cantidad"></td>
+            <td><input type="number" name="5.3. Computadores - Potencia (W)"></td>
+            <td><input type="number" name="5.3. Computadores - Horas/día"></td>
+            <td><input type="text" name="5.3. Computadores - Día / Noche"></td>
+            <td align="center"><input type="checkbox" name="5.3. Computadores - ¿Esencial?" value="Sí"></td>
+          </tr>
+          <tr>
+            <td>Microondas</td>
+            <td><input type="number" name="5.3. Microondas - Cantidad"></td>
+            <td><input type="number" name="5.3. Microondas - Potencia (W)"></td>
+            <td><input type="number" name="5.3. Microondas - Horas/día"></td>
+            <td><input type="text" name="5.3. Microondas - Día / Noche"></td>
+            <td align="center"><input type="checkbox" name="5.3. Microondas - ¿Esencial?" value="Sí"></td>
+          </tr>
+          <tr>
+            <td>Bomba de agua</td>
+            <td><input type="number" name="5.3. Bomba de agua - Cantidad"></td>
+            <td><input type="number" name="5.3. Bomba de agua - Potencia (W)"></td>
+            <td><input type="number" name="5.3. Bomba de agua - Horas/día"></td>
+            <td><input type="text" name="5.3. Bomba de agua - Día / Noche"></td>
+            <td align="center"><input type="checkbox" name="5.3. Bomba de agua - ¿Esencial?" value="Sí"></td>
+          </tr>
+          <tr>
+            <td>Router / Internet</td>
+            <td><input type="number" name="5.3. Router / Internet - Cantidad"></td>
+            <td><input type="number" name="5.3. Router / Internet - Potencia (W)"></td>
+            <td><input type="number" name="5.3. Router / Internet - Horas/día"></td>
+            <td><input type="text" name="5.3. Router / Internet - Día / Noche"></td>
+            <td align="center"><input type="checkbox" name="5.3. Router / Internet - ¿Esencial?" value="Sí"></td>
+          </tr>
+          <tr>
+            <td>Equipo de sonido</td>
+            <td><input type="number" name="5.3. Equipo de sonido - Cantidad"></td>
+            <td><input type="number" name="5.3. Equipo de sonido - Potencia (W)"></td>
+            <td><input type="number" name="5.3. Equipo de sonido - Horas/día"></td>
+            <td><input type="text" name="5.3. Equipo de sonido - Día / Noche"></td>
+            <td align="center"><input type="checkbox" name="5.3. Equipo de sonido - ¿Esencial?" value="Sí"></td>
+          </tr>
+          <tr>
+            <td>Plancha</td>
+            <td><input type="number" name="5.3. Plancha - Cantidad"></td>
+            <td><input type="number" name="5.3. Plancha - Potencia (W)"></td>
+            <td><input type="number" name="5.3. Plancha - Horas/día"></td>
+            <td><input type="text" name="5.3. Plancha - Día / Noche"></td>
+            <td align="center"><input type="checkbox" name="5.3. Plancha - ¿Esencial?" value="Sí"></td>
+          </tr>
+          <tr>
+            <td><input type="text" name="5.3. Otros - Equipo" placeholder="Otros"></td>
+            <td><input type="number" name="5.3. Otros - Cantidad"></td>
+            <td><input type="number" name="5.3. Otros - Potencia (W)"></td>
+            <td><input type="number" name="5.3. Otros - Horas/día"></td>
+            <td><input type="text" name="5.3. Otros - Día / Noche"></td>
+            <td align="center"><input type="checkbox" name="5.3. Otros - ¿Esencial?" value="Sí"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><b>Preguntas adicionales sobre los equipos</b></p>
+
+      <p>
+        <label for="btu-ac">5.4. ¿De cuántos BTU es el aire acondicionado? (si aplica)</label><br>
+        <input type="text" id="btu-ac" name="5.4. ¿De cuántos BTU es el aire acondicionado? (si aplica)">
+      </p>
+
+      <p>
+        <span>5.5. ¿La nevera es convencional o inverter?</span><br>
+        <label><input type="checkbox" name="5.5. ¿La nevera es convencional o inverter?" value="Convencional"> Convencional</label><br>
+        <label><input type="checkbox" name="5.5. ¿La nevera es convencional o inverter?" value="Inverter"> Inverter</label><br>
+        <label><input type="checkbox" name="5.5. ¿La nevera es convencional o inverter?" value="No lo sé"> No lo sé</label>
+      </p>
+
+      <p>
+        <label for="hp-bomba">5.6. ¿De cuántos HP es la bomba de agua? (si aplica)</label><br>
+        <input type="text" id="hp-bomba" name="5.6. ¿De cuántos HP es la bomba de agua? (si aplica)">
+      </p>
+
+      <p>
+        <span>5.7. ¿Los equipos funcionan simultáneamente?</span><br>
+        <label><input type="checkbox" name="5.7. ¿Los equipos funcionan simultáneamente?" value="Sí, la mayoría al mismo tiempo"> Sí, la mayoría al mismo tiempo</label><br>
+        <label><input type="checkbox" name="5.7. ¿Los equipos funcionan simultáneamente?" value="No, se usan en diferentes momentos"> No, se usan en diferentes momentos</label><br>
+        <label><input type="checkbox" name="5.7. ¿Los equipos funcionan simultáneamente?" value="Depende"> Depende</label>
+      </p>
+
+      <p>
+        <span>5.8. ¿Tiene las placas de características o referencias de los equipos? / ¿Puede enviar fotos de las etiquetas?</span><br>
+        <label><input type="checkbox" name="5.8. ¿Tiene las placas de características o referencias de los equipos? / ¿Puede enviar fotos de las etiquetas?" value="Sí, puedo enviar fotos de las etiquetas"> Sí, puedo enviar fotos de las etiquetas</label><br>
+        <label><input type="checkbox" name="5.8. ¿Tiene las placas de características o referencias de los equipos? / ¿Puede enviar fotos de las etiquetas?" value="No"> No</label>
+      </p>
+
+      <p>
+        <label for="equipos-indispensables">5.9. ¿Qué equipos considera indispensables cuando se vaya la energía eléctrica?</label><br>
+        <textarea id="equipos-indispensables" name="5.9. ¿Qué equipos considera indispensables cuando se vaya la energía eléctrica?" rows="2"></textarea>
+      </p>
+    </fieldset>
+
+    <!-- PUNTO 6 -->
+    <fieldset class="wizard-step" data-step="5" hidden>
+      <legend>6. AUTONOMÍA Y RESPALDO DE BATERÍAS</legend>
+      <p>Estas preguntas permiten establecer cuánta energía debe almacenar el sistema.</p>
+
+      <p>
+        <span>6.1. Si se va la energía eléctrica, ¿cuántas horas necesita que funcione el sistema?</span><br>
+        <label><input type="checkbox" name="6.1. Si se va la energía eléctrica, ¿cuántas horas necesita que funcione el sistema?" value="2 a 4 horas"> 2 a 4 horas</label><br>
+        <label><input type="checkbox" name="6.1. Si se va la energía eléctrica, ¿cuántas horas necesita que funcione el sistema?" value="4 a 8 horas"> 4 a 8 horas</label><br>
+        <label><input type="checkbox" name="6.1. Si se va la energía eléctrica, ¿cuántas horas necesita que funcione el sistema?" value="8 a 12 horas"> 8 a 12 horas</label><br>
+        <label><input type="checkbox" name="6.1. Si se va la energía eléctrica, ¿cuántas horas necesita que funcione el sistema?" value="12 a 24 horas"> 12 a 24 horas</label><br>
+        <label><input type="checkbox" name="6.1. Si se va la energía eléctrica, ¿cuántas horas necesita que funcione el sistema?" value="Más de 24 horas"> Más de 24 horas</label>
+      </p>
+
+      <p>
+        <span>6.2. ¿Necesita respaldo durante toda la noche?</span><br>
+        <label><input type="checkbox" name="6.2. ¿Necesita respaldo durante toda la noche?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="6.2. ¿Necesita respaldo durante toda la noche?" value="No"> No</label>
+      </p>
+
+      <p>
+        <span>6.3. ¿Desea mantener funcionando los aires acondicionados durante un apagón?</span><br>
+        <label><input type="checkbox" name="6.3. ¿Desea mantener funcionando los aires acondicionados durante un apagón?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="6.3. ¿Desea mantener funcionando los aires acondicionados durante un apagón?" value="No"> No</label><br>
+        <label><input type="checkbox" name="6.3. ¿Desea mantener funcionando los aires acondicionados durante un apagón?" value="Solo uno / algunos"> Solo uno / algunos</label>
+      </p>
+
+      <p>
+        <span>6.4. ¿Desea alimentar nevera, iluminación, televisores, internet y otros equipos esenciales?</span><br>
+        <label><input type="checkbox" name="6.4. ¿Desea alimentar nevera, iluminación, televisores, internet y otros equipos esenciales?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="6.4. ¿Desea alimentar nevera, iluminación, televisores, internet y otros equipos esenciales?" value="No"> No</label>
+      </p>
+
+      <p>
+        <span>6.5. ¿Estaría dispuesto a limitar el uso de ciertos equipos para prolongar la autonomía de las baterías?</span><br>
+        <label><input type="checkbox" name="6.5. ¿Estaría dispuesto a limitar el uso de ciertos equipos para prolongar la autonomía de las baterías?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="6.5. ¿Estaría dispuesto a limitar el uso de ciertos equipos para prolongar la autonomía de las baterías?" value="No"> No</label>
+      </p>
+
+      <p>
+        <span>6.6. ¿Desea que las baterías se recarguen con los paneles solares durante el día y, si el equipo lo permite, con la red eléctrica cuando sea necesario?</span><br>
+        <label><input type="checkbox" name="6.6. ¿Desea que las baterías se recarguen con los paneles solares durante el día y, si el equipo lo permite, con la red eléctrica cuando sea necesario?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="6.6. ¿Desea que las baterías se recarguen con los paneles solares durante el día y, si el equipo lo permite, con la red eléctrica cuando sea necesario?" value="Solo con paneles solares"> Solo con paneles solares</label><br>
+        <label><input type="checkbox" name="6.6. ¿Desea que las baterías se recarguen con los paneles solares durante el día y, si el equipo lo permite, con la red eléctrica cuando sea necesario?" value="No estoy seguro"> No estoy seguro</label>
+      </p>
+    </fieldset>
+
+    <!-- PUNTO 7 -->
+    <fieldset class="wizard-step" data-step="6" hidden>
+      <legend>7. CARACTERÍSTICAS DEL LUGAR DE INSTALACIÓN</legend>
+
+      <p>
+        <span>7.1. ¿Dónde desea instalar los paneles solares?</span><br>
+        <label><input type="checkbox" name="7.1. ¿Dónde desea instalar los paneles solares?" value="Techo de la casa"> Techo de la casa</label><br>
+        <label><input type="checkbox" name="7.1. ¿Dónde desea instalar los paneles solares?" value="Terraza"> Terraza</label><br>
+        <label><input type="checkbox" name="7.1. ¿Dónde desea instalar los paneles solares?" value="Cubierta metálica"> Cubierta metálica</label><br>
+        <label><input type="checkbox" name="7.1. ¿Dónde desea instalar los paneles solares?" value="Placa de concreto"> Placa de concreto</label><br>
+        <label><input type="checkbox" name="7.1. ¿Dónde desea instalar los paneles solares?" value="Patio"> Patio</label><br>
+        <label><input type="checkbox" name="7.1. ¿Dónde desea instalar los paneles solares?" value="Terreno abierto"> Terreno abierto</label><br>
+        <label><input type="checkbox" name="7.1. ¿Dónde desea instalar los paneles solares?" value="Estructura independiente"> Estructura independiente</label>
+      </p>
+
+      <p>
+        <label for="dimensiones-espacio">7.2. ¿Qué dimensiones aproximadas tiene el espacio disponible? (Largo x Ancho aprox.)</label><br>
+        <input type="text" id="dimensiones-espacio" name="7.2. ¿Qué dimensiones aproximadas tiene el espacio disponible? (Largo x Ancho aprox.)">
+      </p>
+
+      <p>
+        <span>7.3. ¿El techo / espacio recibe sol durante todo el día?</span><br>
+        <label><input type="checkbox" name="7.3. ¿El techo / espacio recibe sol durante todo el día?" value="Sí, todo el día"> Sí, todo el día</label><br>
+        <label><input type="checkbox" name="7.3. ¿El techo / espacio recibe sol durante todo el día?" value="Mayor parte del día"> Mayor parte del día</label><br>
+        <label><input type="checkbox" name="7.3. ¿El techo / espacio recibe sol durante todo el día?" value="Solo algunas horas"> Solo algunas horas</label><br>
+        <label><input type="checkbox" name="7.3. ¿El techo / espacio recibe sol durante todo el día?" value="No lo sé con certeza"> No lo sé con certeza</label>
+      </p>
+
+      <p>
+        <span>7.4. ¿Existen árboles, edificios o estructuras que generen sombras?</span><br>
+        <label><input type="checkbox" name="7.4. ¿Existen árboles, edificios o estructuras que generen sombras?" value="No"> No</label><br>
+        <label><input type="checkbox" name="7.4. ¿Existen árboles, edificios o estructuras que generen sombras?" value="Sí"> Sí:</label>
+        <input type="text" name="7.4. Sombras (detalle)" placeholder="Especifique">
+      </p>
+
+      <p>
+        <label for="material-techo">7.5. ¿El techo es de teja, concreto, zinc, termoacústico u otro material?</label><br>
+        <input type="text" id="material-techo" name="7.5. ¿El techo es de teja, concreto, zinc, termoacústico u otro material?">
+      </p>
+
+      <p>
+        <span>7.6. ¿La estructura está en buenas condiciones para soportar los paneles?</span><br>
+        <label><input type="checkbox" name="7.6. ¿La estructura está en buenas condiciones para soportar los paneles?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="7.6. ¿La estructura está en buenas condiciones para soportar los paneles?" value="No estoy seguro"> No estoy seguro</label><br>
+        <label><input type="checkbox" name="7.6. ¿La estructura está en buenas condiciones para soportar los paneles?" value="Requiere revisión"> Requiere revisión</label>
+      </p>
+
+      <p>
+        <span>7.7. ¿El lugar tiene acceso para transportar e instalar los equipos?</span><br>
+        <label><input type="checkbox" name="7.7. ¿El lugar tiene acceso para transportar e instalar los equipos?" value="Sí, acceso fácil"> Sí, acceso fácil</label><br>
+        <label><input type="checkbox" name="7.7. ¿El lugar tiene acceso para transportar e instalar los equipos?" value="Acceso limitado / dificultoso"> Acceso limitado / dificultoso</label>
+      </p>
+
+      <p>
+        <span>7.8. ¿Tiene fotografías del techo o espacio donde desea realizar la instalación?</span><br>
+        <label><input type="checkbox" name="7.8. ¿Tiene fotografías del techo o espacio donde desea realizar la instalación?" value="Sí, las enviaré"> Sí, las enviaré</label><br>
+        <label><input type="checkbox" name="7.8. ¿Tiene fotografías del techo o espacio donde desea realizar la instalación?" value="No por el momento"> No por el momento</label><br>
+        <label for="fotos-techo-archivos">Subir fotografías (opcional):</label><br>
+        <input type="file" id="fotos-techo-archivos" name="7.8. Fotografías del techo" accept="image/*" multiple>
+      </p>
+
+      <p>
+        <span>7.9. ¿Está dispuesto a instalar una estructura metálica independiente si no cuenta con cubierta disponible?</span><br>
+        <label><input type="checkbox" name="7.9. ¿Está dispuesto a instalar una estructura metálica independiente si no cuenta con cubierta disponible?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="7.9. ¿Está dispuesto a instalar una estructura metálica independiente si no cuenta con cubierta disponible?" value="No"> No</label><br>
+        <label><input type="checkbox" name="7.9. ¿Está dispuesto a instalar una estructura metálica independiente si no cuenta con cubierta disponible?" value="Depende del costo"> Depende del costo</label>
+      </p>
+    </fieldset>
+
+    <!-- PUNTO 8 -->
+    <fieldset class="wizard-step" data-step="7" hidden>
+      <legend>8. PRESUPUESTO E INVERSIÓN</legend>
+      <p>Es importante conocer la capacidad económica del cliente para ofrecerle una solución acorde con sus necesidades.</p>
+
+      <p>
+        <label for="presupuesto-total">8.1. ¿Qué presupuesto tiene destinado para la instalación del sistema solar? ($)</label><br>
+        <input type="number" id="presupuesto-total" name="8.1. ¿Qué presupuesto tiene destinado para la instalación del sistema solar? ($)">
+      </p>
+
+      <p>
+        <label for="inversion-inicial">8.2. ¿Cuánto estaría dispuesto a invertir inicialmente? ($)</label><br>
+        <input type="number" id="inversion-inicial" name="8.2. ¿Cuánto estaría dispuesto a invertir inicialmente? ($)">
+      </p>
+
+      <p>
+        <span>8.3. ¿Tiene pensado realizar el pago de contado o necesita financiación?</span><br>
+        <label><input type="checkbox" name="8.3. ¿Tiene pensado realizar el pago de contado o necesita financiación?" value="Contado"> Contado</label><br>
+        <label><input type="checkbox" name="8.3. ¿Tiene pensado realizar el pago de contado o necesita financiación?" value="Financiación"> Financiación</label><br>
+        <label><input type="checkbox" name="8.3. ¿Tiene pensado realizar el pago de contado o necesita financiación?" value="Parte contado y parte financiación"> Parte contado y parte financiación</label>
+      </p>
+
+      <p>
+        <span>8.4. ¿Estaría dispuesto a realizar la instalación por etapas?</span><br>
+        <label><input type="checkbox" name="8.4. ¿Estaría dispuesto a realizar la instalación por etapas?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="8.4. ¿Estaría dispuesto a realizar la instalación por etapas?" value="No"> No</label>
+      </p>
+
+      <p>
+        <span>8.5. ¿Prefiere una solución económica inicial o una instalación de mayor capacidad que permita futuras ampliaciones?</span><br>
+        <label><input type="checkbox" name="8.5. ¿Prefiere una solución económica inicial o una instalación de mayor capacidad que permita futuras ampliaciones?" value="Solución económica inicial"> Solución económica inicial</label><br>
+        <label><input type="checkbox" name="8.5. ¿Prefiere una solución económica inicial o una instalación de mayor capacidad que permita futuras ampliaciones?" value="Mayor capacidad con posibilidad de ampliación"> Mayor capacidad con posibilidad de ampliación</label><br>
+        <label><input type="checkbox" name="8.5. ¿Prefiere una solución económica inicial o una instalación de mayor capacidad que permita futuras ampliaciones?" value="Me interesa conocer ambas opciones"> Me interesa conocer ambas opciones</label>
+      </p>
+
+      <p>
+        <span>8.6. ¿Tiene alguna cotización anterior con la cual podamos comparar nuestra propuesta?</span><br>
+        <label><input type="checkbox" name="8.6. ¿Tiene alguna cotización anterior con la cual podamos comparar nuestra propuesta?" value="No"> No</label><br>
+        <label><input type="checkbox" name="8.6. ¿Tiene alguna cotización anterior con la cual podamos comparar nuestra propuesta?" value="Sí (la puedo compartir)"> Sí (la puedo compartir)</label>
+      </p>
+    </fieldset>
+
+    <!-- PUNTO 9 -->
+    <fieldset class="wizard-step" data-step="8" hidden>
+      <legend>9. EXPECTATIVAS Y TIEMPOS DE INSTALACIÓN</legend>
+
+      <p>
+        <label for="fecha-deseada">9.1. ¿Para qué fecha le gustaría tener instalado el sistema?</label><br>
+        <input type="text" id="fecha-deseada" name="9.1. ¿Para qué fecha le gustaría tener instalado el sistema?">
+      </p>
+
+      <p>
+        <span>9.2. ¿Tiene alguna urgencia o fecha límite?</span><br>
+        <label><input type="checkbox" name="9.2. ¿Tiene alguna urgencia o fecha límite?" value="No"> No</label><br>
+        <label><input type="checkbox" name="9.2. ¿Tiene alguna urgencia o fecha límite?" value="Sí"> Sí:</label>
+        <input type="text" name="9.2. Urgencia o fecha límite (detalle)" placeholder="Especifique">
+      </p>
+
+      <p>
+        <span>9.3. ¿Desea que la instalación incluya paneles, inversor, baterías, protecciones, cableado y estructura?</span><br>
+        <label><input type="checkbox" name="9.3. ¿Desea que la instalación incluya paneles, inversor, baterías, protecciones, cableado y estructura?" value="Sí, instalación completa"> Sí, instalación completa</label><br>
+        <label><input type="checkbox" name="9.3. ¿Desea que la instalación incluya paneles, inversor, baterías, protecciones, cableado y estructura?" value="Solo algunos componentes (especificar)"> Solo algunos componentes (especificar)</label>
+      </p>
+
+      <p>
+        <span>9.4. ¿Desea que se realice la instalación completa con puesta en marcha y pruebas?</span><br>
+        <label><input type="checkbox" name="9.4. ¿Desea que se realice la instalación completa con puesta en marcha y pruebas?" value="Sí"> Sí</label><br>
+        <label><input type="checkbox" name="9.4. ¿Desea que se realice la instalación completa con puesta en marcha y pruebas?" value="No es necesario"> No es necesario</label>
+      </p>
+
+      <p>
+        <label for="marcas-preferencia">9.5. ¿Tiene alguna marca de paneles, inversores o baterías de preferencia?</label><br>
+        <input type="text" id="marcas-preferencia" name="9.5. ¿Tiene alguna marca de paneles, inversores o baterías de preferencia?">
+      </p>
+
+      <p>
+        <span>9.6. ¿Le interesa contar con monitoreo de generación y consumo desde el celular?</span><br>
+        <label><input type="checkbox" name="9.6. ¿Le interesa contar con monitoreo de generación y consumo desde el celular?" value="Sí, es importante"> Sí, es importante</label><br>
+        <label><input type="checkbox" name="9.6. ¿Le interesa contar con monitoreo de generación y consumo desde el celular?" value="Me interesa"> Me interesa</label><br>
+        <label><input type="checkbox" name="9.6. ¿Le interesa contar con monitoreo de generación y consumo desde el celular?" value="No es prioritario"> No es prioritario</label>
+      </p>
+    </fieldset>
+
+    <!-- PUNTO 10: INFORMACIÓN ADICIONAL -->
+    <fieldset class="wizard-step" data-step="9" hidden>
+      <legend>INFORMACIÓN ADICIONAL / OBSERVACIONES DEL CLIENTE</legend>
+
+      <p>
+        <label for="observaciones-adicionales">Observaciones o comentarios adicionales:</label><br>
+        <textarea id="observaciones-adicionales" name="INFORMACIÓN ADICIONAL / OBSERVACIONES DEL CLIENTE" rows="4"></textarea>
+      </p>
+
+      <p>
+        <b>¡Gracias por completar este formulario!</b><br>
+        Con esta información podremos prepararle una propuesta técnica y económica preliminar.<br>
+        Si tiene fotos de la factura, del techo, de las etiquetas de los equipos o del espacio de instalación, por favor envíelas junto con este formulario.
+      </p>
+    </fieldset>
+
+    <br>
+
+    <div id="wizard-nav" align="center">
+      <button type="button" id="btn-prev" disabled>Anterior</button>
+      <button type="button" id="btn-next">Siguiente</button>
+      <button type="submit" id="btn-submit" hidden>Enviar Cuestionario Técnico</button>
     </div>
 
-    <form action="https://formspree.io/f/maeorkjb" method="POST" enctype="multipart/form-data">
-
-      <!-- 1. INFORMACIÓN GENERAL -->
-      <div class="accordion-section">
-        <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="sec-1">
-          <span>1. INFORMACIÓN GENERAL DEL CLIENTE</span>
-          <span class="chevron" aria-hidden="true">▾</span>
-        </button>
-        <div id="sec-1" class="smooth-collapse is-open">
-          <div class="smooth-collapse-inner">
-            <div class="section-body">
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-1-1">
-                  <span>1.1. ¿Cuál es su nombre completo?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-1-1" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="text" name="nombre" required>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-1-2">
-                  <span>1.2. ¿En qué ciudad y municipio se encuentra ubicada la propiedad?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-1-2" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="text" name="ubicacion" required>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-1-3">
-                  <span>1.3. ¿Cuál es la dirección o ubicación aproximada del lugar donde desea instalar el sistema solar?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-1-3" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="text" name="direccion">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-1-4">
-                  <span>1.4. ¿El inmueble es?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-1-4" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group" data-toggle-target="inmueble-otro" data-toggle-value="Otro">
-                        <label class="option-label"><input type="radio" name="tipo_inmueble" value="Casa"> Casa</label>
-                        <label class="option-label"><input type="radio" name="tipo_inmueble" value="Apartamento"> Apartamento</label>
-                        <label class="option-label"><input type="radio" name="tipo_inmueble" value="Finca o casa campestre"> Finca o casa campestre</label>
-                        <label class="option-label"><input type="radio" name="tipo_inmueble" value="Local comercial"> Local comercial</label>
-                        <label class="option-label"><input type="radio" name="tipo_inmueble" value="Bodega"> Bodega</label>
-                        <label class="option-label"><input type="radio" name="tipo_inmueble" value="Espacio abierto o terreno disponible"> Espacio abierto o terreno disponible</label>
-                        <label class="option-label"><input type="radio" name="tipo_inmueble" value="Otro"> Otro</label>
-                      </div>
-                      <div id="inmueble-otro" class="smooth-collapse">
-                        <div class="smooth-collapse-inner">
-                          <div class="conditional-box">
-                            <input type="text" name="tipo_inmueble_otro" placeholder="Especifique el tipo de inmueble">
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-1-5">
-                  <span>1.5. ¿El inmueble es propio o arrendado?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-1-5" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="propiedad_inmueble" value="Propio"> Propio</label>
-                        <label class="option-label"><input type="radio" name="propiedad_inmueble" value="Arrendado"> Arrendado</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-1-6">
-                  <span>1.6. ¿Es una construcción terminada o todavía está en construcción?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-1-6" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="estado_construccion" value="Terminada"> Terminada</label>
-                        <label class="option-label"><input type="radio" name="estado_construccion" value="En construcción"> En construcción</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-1-7">
-                  <span>1.7. ¿Cuántas personas habitan o utilizan normalmente el inmueble?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-1-7" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="number" name="numero_personas" min="1" placeholder="Número de personas">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. OBJETIVO DE INSTALAR ENERGÍA SOLAR -->
-      <div class="accordion-section">
-        <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="sec-2">
-          <span>2. OBJETIVO DE INSTALAR ENERGÍA SOLAR</span>
-          <span class="chevron" aria-hidden="true">▾</span>
-        </button>
-        <div id="sec-2" class="smooth-collapse is-open">
-          <div class="smooth-collapse-inner">
-            <div class="section-body">
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-2-1">
-                  <span>2.1. ¿Cuál es el principal motivo por el que desea instalar paneles solares? (Puede marcar varias)</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-2-1" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="checkbox-group">
-                        <label class="option-label"><input type="checkbox" name="motivo[]" value="Reducir factura"> Reducir el valor de la factura de energía</label>
-                        <label class="option-label"><input type="checkbox" name="motivo[]" value="Respaldar cortes"> Tener electricidad cuando se vaya el servicio de energía convencional</label>
-                        <label class="option-label"><input type="checkbox" name="motivo[]" value="Independencia"> Tener independencia de la red eléctrica</label>
-                        <label class="option-label"><input type="checkbox" name="motivo[]" value="Equipos altos consumos"> Alimentar equipos específicos que consumen mucha energía</label>
-                        <label class="option-label"><input type="checkbox" name="motivo[]" value="Sin red"> Contar con energía en un terreno o espacio donde no llega la red eléctrica</label>
-                        <label class="option-label"><input type="checkbox" name="motivo[]" value="Combinacion"> Una combinación de las anteriores</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-2-2">
-                  <span>2.2. ¿Desea que el sistema solar funcione únicamente durante el día o también durante la noche?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-2-2" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="horario_uso" value="Solo día"> Solo durante el día</label>
-                        <label class="option-label"><input type="radio" name="horario_uso" value="Día y noche (con baterías)"> Día y noche (con baterías)</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-2-3">
-                  <span>2.3. ¿Necesita que los equipos sigan funcionando automáticamente cuando se interrumpa el servicio eléctrico?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-2-3" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="funcionamiento_autorespaldado" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="funcionamiento_autorespaldado" value="No"> No</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-2-4">
-                  <span>2.4. Cuando se vaya la energía de la red, ¿desea mantener funcionando toda la vivienda o solamente algunos equipos esenciales?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-2-4" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group" data-toggle-target="respaldo-esenciales" data-toggle-value="Solo equipos esenciales">
-                        <label class="option-label"><input type="radio" name="cobertura_respaldo" value="Toda la vivienda"> Toda la vivienda</label>
-                        <label class="option-label"><input type="radio" name="cobertura_respaldo" value="Solo equipos esenciales"> Solo equipos esenciales</label>
-                      </div>
-                      <div id="respaldo-esenciales" class="smooth-collapse">
-                        <div class="smooth-collapse-inner">
-                          <div class="conditional-box">
-                            <input type="text" name="equipos_esenciales_detalle" placeholder="Especifique cuáles si son solo algunos">
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-2-5">
-                  <span>2.5. ¿Qué tanta importancia tiene para usted tener autonomía energética?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-2-5" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="prioridad_autonomia" value="Muy alta"> Muy alta (prioridad principal)</label>
-                        <label class="option-label"><input type="radio" name="prioridad_autonomia" value="Alta"> Alta</label>
-                        <label class="option-label"><input type="radio" name="prioridad_autonomia" value="Media"> Media</label>
-                        <label class="option-label"><input type="radio" name="prioridad_autonomia" value="Baja"> Baja (principalmente ahorro)</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-2-6">
-                  <span>2.6. ¿Está buscando reducir al máximo su factura o realizar una inversión inicial moderada con un ahorro progresivo?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-2-6" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="estrategia_inversion" value="Reducir al máximo"> Reducir al máximo la factura (inversión mayor)</label>
-                        <label class="option-label"><input type="radio" name="estrategia_inversion" value="Inversion moderada"> Inversión inicial moderada con ahorro progresivo</label>
-                        <label class="option-label"><input type="radio" name="estrategia_inversion" value="No claro"> Aún no lo tengo claro</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. TIPO DE SISTEMA SOLAR QUE DESEA INSTALAR -->
-      <div class="accordion-section">
-        <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="sec-3">
-          <span>3. TIPO DE SISTEMA SOLAR QUE DESEA INSTALAR</span>
-          <span class="chevron" aria-hidden="true">▾</span>
-        </button>
-        <div id="sec-3" class="smooth-collapse is-open">
-          <div class="smooth-collapse-inner">
-            <div class="section-body">
-
-              <h3 class="sub-heading">Sistema conectado a la red (On-Grid)</h3>
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-3-1">
-                  <span>3.1. ¿Su prioridad es reducir el consumo de energía facturado por la empresa prestadora del servicio?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-3-1" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="ongrid_prioridad" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="ongrid_prioridad" value="No"> No</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-3-2">
-                  <span>3.2. ¿Está de acuerdo con que el sistema deje de suministrar energía durante un apagón, si no cuenta con respaldo adicional?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-3-2" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="ongrid_apagon" value="Sí"> Sí, lo acepto</label>
-                        <label class="option-label"><input type="radio" name="ongrid_apagon" value="No"> No, necesito respaldo</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <h3 class="sub-heading">Sistema aislado (Off-Grid)</h3>
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-3-3">
-                  <span>3.3. ¿Necesita que la propiedad funcione sin conexión a la red eléctrica?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-3-3" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="offgrid_sin_red" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="offgrid_sin_red" value="No"> No</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-3-4">
-                  <span>3.4. ¿Desea almacenar energía en baterías para utilizarla durante la noche y en días de baja generación solar?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-3-4" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="offgrid_baterias" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="offgrid_baterias" value="No"> No</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <h3 class="sub-heading">Sistema híbrido</h3>
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-3-5">
-                  <span>3.5. ¿Desea ahorrar en la factura y, al mismo tiempo, tener baterías para contar con electricidad cuando falle la red?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-3-5" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="hibrido_ahorro_baterias" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="hibrido_ahorro_baterias" value="No"> No</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-3-6">
-                  <span>3.6. ¿Le interesa tener respaldo automático para determinados circuitos de la vivienda?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-3-6" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="hibrido_respaldo_circuitos" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="hibrido_respaldo_circuitos" value="No"> No</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <h3 class="sub-heading">Otras preguntas importantes</h3>
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-3-7">
-                  <span>3.7. ¿Actualmente tiene servicio de energía eléctrica?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-3-7" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="tiene_servicio" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="tiene_servicio" value="No"> No</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-3-8">
-                  <span>3.8. ¿Qué empresa le suministra la energía?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-3-8" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="text" name="empresa_energia">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-3-9">
-                  <span>3.9. ¿Tiene contador o medidor bidireccional?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-3-9" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="medidor_bidireccional" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="medidor_bidireccional" value="No"> No</label>
-                        <label class="option-label"><input type="radio" name="medidor_bidireccional" value="No lo sé"> No lo sé</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-3-10">
-                  <span>3.10. ¿Su instalación eléctrica es monofásica, bifásica o trifásica?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-3-10" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="tipo_instalacion" value="Monofásica"> Monofásica</label>
-                        <label class="option-label"><input type="radio" name="tipo_instalacion" value="Bifásica"> Bifásica</label>
-                        <label class="option-label"><input type="radio" name="tipo_instalacion" value="Trifásica"> Trifásica</label>
-                        <label class="option-label"><input type="radio" name="tipo_instalacion" value="No lo sé"> No lo sé (se puede verificar)</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-3-11">
-                  <span>3.11. ¿Desea que los excedentes de energía solar puedan entregarse a la red eléctrica, si la configuración y las condiciones de conexión lo permiten?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-3-11" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="entrega_excedentes" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="entrega_excedentes" value="No"> No</label>
-                        <label class="option-label"><input type="radio" name="entrega_excedentes" value="No estoy seguro"> Me interesa pero no estoy seguro</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. INFORMACIÓN SOBRE EL CONSUMO DE ENERGÍA -->
-      <div class="accordion-section">
-        <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="sec-4">
-          <span>4. INFORMACIÓN SOBRE EL CONSUMO DE ENERGÍA</span>
-          <span class="chevron" aria-hidden="true">▾</span>
-        </button>
-        <div id="sec-4" class="smooth-collapse is-open">
-          <div class="smooth-collapse-inner">
-            <div class="section-body">
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-4-1">
-                  <span>4.1. ¿Cuánto paga aproximadamente de energía al mes? ($)</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-4-1" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="number" name="pago_aproximado_mes" placeholder="Ej: 250000">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-4-2">
-                  <span>4.2. ¿Cuánto ha sido el valor de sus últimas facturas? (indique rango o valores aproximados)</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-4-2" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="text" name="historial_facturas">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-4-3">
-                  <span>4.3. ¿Cuántos kWh consume mensualmente? (aparecen en la factura)</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-4-3" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="number" name="kwh_mensual" placeholder="kWh / mes">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-4-4">
-                  <span>4.4. ¿Puede compartir una fotografía de su última factura de energía?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-4-4" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="envio_factura" value="Sí, enviaré por WhatsApp/correo"> Sí, la enviaré por WhatsApp / correo</label>
-                        <label class="option-label"><input type="radio" name="envio_factura" value="No por el momento"> No por el momento</label>
-                      </div>
-                      <label class="option-label" style="margin-top: 10px;">Subir imagen o PDF directamente (Opcional):</label>
-                      <input type="file" name="factura_adjunta" accept="image/*,.pdf">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-4-5">
-                  <span>4.5. ¿El consumo es constante durante todo el año o aumenta en determinadas temporadas?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-4-5" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group" data-toggle-target="patron-temporada" data-toggle-value="Otras temporadas">
-                        <label class="option-label"><input type="radio" name="patron_consumo" value="Constante"> Constante todo el año</label>
-                        <label class="option-label"><input type="radio" name="patron_consumo" value="Aumenta calor"> Aumenta en temporada de calor (aires)</label>
-                        <label class="option-label"><input type="radio" name="patron_consumo" value="Otras temporadas"> Aumenta en otras temporadas</label>
-                      </div>
-                      <div id="patron-temporada" class="smooth-collapse">
-                        <div class="smooth-collapse-inner">
-                          <div class="conditional-box">
-                            <input type="text" name="patron_temporada_detalle" placeholder="Especifique en qué temporadas aumenta">
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-4-6">
-                  <span>4.6. ¿Durante qué horario consume más energía?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-4-6" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="horario_mayor_consumo" value="Mañana"> Mañana</label>
-                        <label class="option-label"><input type="radio" name="horario_mayor_consumo" value="Tarde"> Tarde</label>
-                        <label class="option-label"><input type="radio" name="horario_mayor_consumo" value="Noche"> Noche</label>
-                        <label class="option-label"><input type="radio" name="horario_mayor_consumo" value="Todo el día"> Todo el día de forma similar</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-4-7">
-                  <span>4.7. ¿Tiene pensado adquirir nuevos equipos eléctricos próximamente?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-4-7" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group" data-toggle-target="futuros-equipos-box" data-toggle-value="Sí">
-                        <label class="option-label"><input type="radio" name="futuros_equipos" value="No"> No</label>
-                        <label class="option-label"><input type="radio" name="futuros_equipos" value="Sí"> Sí</label>
-                      </div>
-                      <div id="futuros-equipos-box" class="smooth-collapse">
-                        <div class="smooth-collapse-inner">
-                          <div class="conditional-box">
-                            <input type="text" name="futuros_equipos_detalle" placeholder="Especifique cuáles">
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. EQUIPOS ELÉCTRICOS QUE DESEA ALIMENTAR -->
-      <div class="accordion-section">
-        <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="sec-5">
-          <span>5. EQUIPOS ELÉCTRICOS QUE DESEA ALIMENTAR</span>
-          <span class="chevron" aria-hidden="true">▾</span>
-        </button>
-        <div id="sec-5" class="smooth-collapse is-open">
-          <div class="smooth-collapse-inner">
-            <div class="section-body">
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-5-1">
-                  <span>5.1. ¿Qué equipos eléctricos desea alimentar con energía solar?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-5-1" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <textarea name="resumen_equipos" rows="3"></textarea>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-5-2">
-                  <span>5.2. ¿Desea alimentar todos los equipos de la vivienda o solamente algunos?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-5-2" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="cobertura_equipos" value="Todos"> Todos los equipos</label>
-                        <label class="option-label"><input type="radio" name="cobertura_equipos" value="Solo algunos"> Solo algunos (especificar abajo)</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-5-3">
-                  <span>5.3. Complete la tabla de equipos (Cantidad, Potencia W, Horas/día, Día/Noche/Ambos, ¿Esencial?)</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-5-3" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="table-responsive">
-                        <table>
-                          <thead>
-                            <tr>
-                              <th>Equipo eléctrico</th>
-                              <th>Cantidad</th>
-                              <th>Potencia (W)</th>
-                              <th>Horas/día</th>
-                              <th>Día / Noche / Ambos</th>
-                              <th>¿Esencial?</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <tr>
-                              <td>Nevera</td>
-                              <td><input type="number" name="eq_nevera_cant"></td>
-                              <td><input type="number" name="eq_nevera_pot"></td>
-                              <td><input type="number" name="eq_nevera_hrs"></td>
-                              <td>
-                                <select name="eq_nevera_uso">
-                                  <option value="">Seleccione</option>
-                                  <option value="Día">Día</option>
-                                  <option value="Noche">Noche</option>
-                                  <option value="Ambos">Ambos</option>
-                                </select>
-                              </td>
-                              <td><input type="checkbox" name="eq_nevera_esencial" value="Si"></td>
-                            </tr>
-                            <tr>
-                              <td>Aire acondicionado</td>
-                              <td><input type="number" name="eq_ac_cant"></td>
-                              <td><input type="number" name="eq_ac_pot"></td>
-                              <td><input type="number" name="eq_ac_hrs"></td>
-                              <td>
-                                <select name="eq_ac_uso">
-                                  <option value="">Seleccione</option>
-                                  <option value="Día">Día</option>
-                                  <option value="Noche">Noche</option>
-                                  <option value="Ambos">Ambos</option>
-                                </select>
-                              </td>
-                              <td><input type="checkbox" name="eq_ac_esencial" value="Si"></td>
-                            </tr>
-                            <tr>
-                              <td>Televisor</td>
-                              <td><input type="number" name="eq_tv_cant"></td>
-                              <td><input type="number" name="eq_tv_pot"></td>
-                              <td><input type="number" name="eq_tv_hrs"></td>
-                              <td>
-                                <select name="eq_tv_uso">
-                                  <option value="">Seleccione</option>
-                                  <option value="Día">Día</option>
-                                  <option value="Noche">Noche</option>
-                                  <option value="Ambos">Ambos</option>
-                                </select>
-                              </td>
-                              <td><input type="checkbox" name="eq_tv_esencial" value="Si"></td>
-                            </tr>
-                            <tr>
-                              <td>Ventiladores</td>
-                              <td><input type="number" name="eq_vent_cant"></td>
-                              <td><input type="number" name="eq_vent_pot"></td>
-                              <td><input type="number" name="eq_vent_hrs"></td>
-                              <td>
-                                <select name="eq_vent_uso">
-                                  <option value="">Seleccione</option>
-                                  <option value="Día">Día</option>
-                                  <option value="Noche">Noche</option>
-                                  <option value="Ambos">Ambos</option>
-                                </select>
-                              </td>
-                              <td><input type="checkbox" name="eq_vent_esencial" value="Si"></td>
-                            </tr>
-                            <tr>
-                              <td>Iluminación LED</td>
-                              <td><input type="number" name="eq_ilum_cant"></td>
-                              <td><input type="number" name="eq_ilum_pot"></td>
-                              <td><input type="number" name="eq_ilum_hrs"></td>
-                              <td>
-                                <select name="eq_ilum_uso">
-                                  <option value="">Seleccione</option>
-                                  <option value="Día">Día</option>
-                                  <option value="Noche">Noche</option>
-                                  <option value="Ambos">Ambos</option>
-                                </select>
-                              </td>
-                              <td><input type="checkbox" name="eq_ilum_esencial" value="Si"></td>
-                            </tr>
-                            <tr>
-                              <td>Lavadora</td>
-                              <td><input type="number" name="eq_lava_cant"></td>
-                              <td><input type="number" name="eq_lava_pot"></td>
-                              <td><input type="number" name="eq_lava_hrs"></td>
-                              <td>
-                                <select name="eq_lava_uso">
-                                  <option value="">Seleccione</option>
-                                  <option value="Día">Día</option>
-                                  <option value="Noche">Noche</option>
-                                  <option value="Ambos">Ambos</option>
-                                </select>
-                              </td>
-                              <td><input type="checkbox" name="eq_lava_esencial" value="Si"></td>
-                            </tr>
-                            <tr>
-                              <td>Computadores</td>
-                              <td><input type="number" name="eq_pc_cant"></td>
-                              <td><input type="number" name="eq_pc_pot"></td>
-                              <td><input type="number" name="eq_pc_hrs"></td>
-                              <td>
-                                <select name="eq_pc_uso">
-                                  <option value="">Seleccione</option>
-                                  <option value="Día">Día</option>
-                                  <option value="Noche">Noche</option>
-                                  <option value="Ambos">Ambos</option>
-                                </select>
-                              </td>
-                              <td><input type="checkbox" name="eq_pc_esencial" value="Si"></td>
-                            </tr>
-                            <tr>
-                              <td>Microondas</td>
-                              <td><input type="number" name="eq_micro_cant"></td>
-                              <td><input type="number" name="eq_micro_pot"></td>
-                              <td><input type="number" name="eq_micro_hrs"></td>
-                              <td>
-                                <select name="eq_micro_uso">
-                                  <option value="">Seleccione</option>
-                                  <option value="Día">Día</option>
-                                  <option value="Noche">Noche</option>
-                                  <option value="Ambos">Ambos</option>
-                                </select>
-                              </td>
-                              <td><input type="checkbox" name="eq_micro_esencial" value="Si"></td>
-                            </tr>
-                            <tr>
-                              <td>Bomba de agua</td>
-                              <td><input type="number" name="eq_bomba_cant"></td>
-                              <td><input type="number" name="eq_bomba_pot"></td>
-                              <td><input type="number" name="eq_bomba_hrs"></td>
-                              <td>
-                                <select name="eq_bomba_uso">
-                                  <option value="">Seleccione</option>
-                                  <option value="Día">Día</option>
-                                  <option value="Noche">Noche</option>
-                                  <option value="Ambos">Ambos</option>
-                                </select>
-                              </td>
-                              <td><input type="checkbox" name="eq_bomba_esencial" value="Si"></td>
-                            </tr>
-                            <tr>
-                              <td>Router / Internet</td>
-                              <td><input type="number" name="eq_router_cant"></td>
-                              <td><input type="number" name="eq_router_pot"></td>
-                              <td><input type="number" name="eq_router_hrs"></td>
-                              <td>
-                                <select name="eq_router_uso">
-                                  <option value="">Seleccione</option>
-                                  <option value="Día">Día</option>
-                                  <option value="Noche">Noche</option>
-                                  <option value="Ambos">Ambos</option>
-                                </select>
-                              </td>
-                              <td><input type="checkbox" name="eq_router_esencial" value="Si"></td>
-                            </tr>
-                            <tr>
-                              <td>Equipo de sonido</td>
-                              <td><input type="number" name="eq_audio_cant"></td>
-                              <td><input type="number" name="eq_audio_pot"></td>
-                              <td><input type="number" name="eq_audio_hrs"></td>
-                              <td>
-                                <select name="eq_audio_uso">
-                                  <option value="">Seleccione</option>
-                                  <option value="Día">Día</option>
-                                  <option value="Noche">Noche</option>
-                                  <option value="Ambos">Ambos</option>
-                                </select>
-                              </td>
-                              <td><input type="checkbox" name="eq_audio_esencial" value="Si"></td>
-                            </tr>
-                            <tr>
-                              <td>Plancha</td>
-                              <td><input type="number" name="eq_plancha_cant"></td>
-                              <td><input type="number" name="eq_plancha_pot"></td>
-                              <td><input type="number" name="eq_plancha_hrs"></td>
-                              <td>
-                                <select name="eq_plancha_uso">
-                                  <option value="">Seleccione</option>
-                                  <option value="Día">Día</option>
-                                  <option value="Noche">Noche</option>
-                                  <option value="Ambos">Ambos</option>
-                                </select>
-                              </td>
-                              <td><input type="checkbox" name="eq_plancha_esencial" value="Si"></td>
-                            </tr>
-                            <tr>
-                              <td><input type="text" name="eq_otro_nombre" placeholder="Otros (Especifique)"></td>
-                              <td><input type="number" name="eq_otro_cant"></td>
-                              <td><input type="number" name="eq_otro_pot"></td>
-                              <td><input type="number" name="eq_otro_hrs"></td>
-                              <td>
-                                <select name="eq_otro_uso">
-                                  <option value="">Seleccione</option>
-                                  <option value="Día">Día</option>
-                                  <option value="Noche">Noche</option>
-                                  <option value="Ambos">Ambos</option>
-                                </select>
-                              </td>
-                              <td><input type="checkbox" name="eq_otro_esencial" value="Si"></td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-5-4">
-                  <span>5.4. ¿De cuántos BTU es el aire acondicionado? (si aplica)</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-5-4" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="text" name="btu_aire_acondicionado">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-5-5">
-                  <span>5.5. ¿La nevera es convencional o inverter?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-5-5" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="tecnologia_nevera" value="Convencional"> Convencional</label>
-                        <label class="option-label"><input type="radio" name="tecnologia_nevera" value="Inverter"> Inverter</label>
-                        <label class="option-label"><input type="radio" name="tecnologia_nevera" value="No lo sé"> No lo sé</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-5-6">
-                  <span>5.6. ¿De cuántos HP es la bomba de agua? (si aplica)</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-5-6" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="text" name="hp_bomba_agua">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-5-7">
-                  <span>5.7. ¿Los equipos funcionan simultáneamente?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-5-7" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="uso_simultaneo" value="Sí, la mayoría"> Sí, la mayoría al mismo tiempo</label>
-                        <label class="option-label"><input type="radio" name="uso_simultaneo" value="No"> No, se usan en diferentes momentos</label>
-                        <label class="option-label"><input type="radio" name="uso_simultaneo" value="Depende"> Depende</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-5-8">
-                  <span>5.8. ¿Tiene las placas de características o referencias de los equipos? / ¿Puede enviar fotos de las etiquetas?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-5-8" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="fotos_etiquetas" value="Sí"> Sí, puedo enviar fotos de las etiquetas</label>
-                        <label class="option-label"><input type="radio" name="fotos_etiquetas" value="No"> No</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-5-9">
-                  <span>5.9. ¿Qué equipos considera indispensables cuando se vaya la energía eléctrica?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-5-9" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <textarea name="equipos_indispensables" rows="2"></textarea>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 6. AUTONOMÍA Y RESPALDO DE BATERÍAS -->
-      <div class="accordion-section">
-        <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="sec-6">
-          <span>6. AUTONOMÍA Y RESPALDO DE BATERÍAS</span>
-          <span class="chevron" aria-hidden="true">▾</span>
-        </button>
-        <div id="sec-6" class="smooth-collapse is-open">
-          <div class="smooth-collapse-inner">
-            <div class="section-body">
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-6-1">
-                  <span>6.1. Si se va la energía eléctrica, ¿cuántas horas necesita que funcione el sistema?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-6-1" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="horas_autonomia" value="2 a 4 horas"> 2 a 4 horas</label>
-                        <label class="option-label"><input type="radio" name="horas_autonomia" value="4 a 8 horas"> 4 a 8 horas</label>
-                        <label class="option-label"><input type="radio" name="horas_autonomia" value="8 a 12 horas"> 8 a 12 horas</label>
-                        <label class="option-label"><input type="radio" name="horas_autonomia" value="12 a 24 horas"> 12 a 24 horas</label>
-                        <label class="option-label"><input type="radio" name="horas_autonomia" value="Más de 24 horas"> Más de 24 horas</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-6-2">
-                  <span>6.2. ¿Necesita respaldo durante toda la noche?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-6-2" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="respaldo_noche" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="respaldo_noche" value="No"> No</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-6-3">
-                  <span>6.3. ¿Desea mantener funcionando los aires acondicionados durante un apagón?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-6-3" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="ac_durante_apagon" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="ac_durante_apagon" value="No"> No</label>
-                        <label class="option-label"><input type="radio" name="ac_durante_apagon" value="Solo uno / algunos"> Solo uno / algunos</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-6-4">
-                  <span>6.4. ¿Desea alimentar nevera, iluminación, televisores, internet y otros equipos esenciales?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-6-4" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="esenciales_durante_apagon" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="esenciales_durante_apagon" value="No"> No</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-6-5">
-                  <span>6.5. ¿Estaría dispuesto a limitar el uso de ciertos equipos para prolongar la autonomía de las baterías?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-6-5" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="limitar_uso_baterias" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="limitar_uso_baterias" value="No"> No</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-6-6">
-                  <span>6.6. ¿Desea que las baterías se recarguen con los paneles solares durante el día y, si el equipo lo permite, con la red eléctrica cuando sea necesario?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-6-6" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="modo_recarga_baterias" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="modo_recarga_baterias" value="Solo con paneles solares"> Solo con paneles solares</label>
-                        <label class="option-label"><input type="radio" name="modo_recarga_baterias" value="No estoy seguro"> No estoy seguro</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 7. CARACTERÍSTICAS DEL LUGAR DE INSTALACIÓN -->
-      <div class="accordion-section">
-        <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="sec-7">
-          <span>7. CARACTERÍSTICAS DEL LUGAR DE INSTALACIÓN</span>
-          <span class="chevron" aria-hidden="true">▾</span>
-        </button>
-        <div id="sec-7" class="smooth-collapse is-open">
-          <div class="smooth-collapse-inner">
-            <div class="section-body">
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-7-1">
-                  <span>7.1. ¿Dónde desea instalar los paneles solares?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-7-1" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="lugar_instalacion" value="Techo de la casa"> Techo de la casa</label>
-                        <label class="option-label"><input type="radio" name="lugar_instalacion" value="Terraza"> Terraza</label>
-                        <label class="option-label"><input type="radio" name="lugar_instalacion" value="Cubierta metálica"> Cubierta metálica</label>
-                        <label class="option-label"><input type="radio" name="lugar_instalacion" value="Placa de concreto"> Placa de concreto</label>
-                        <label class="option-label"><input type="radio" name="lugar_instalacion" value="Patio"> Patio</label>
-                        <label class="option-label"><input type="radio" name="lugar_instalacion" value="Terreno abierto"> Terreno abierto</label>
-                        <label class="option-label"><input type="radio" name="lugar_instalacion" value="Estructura independiente"> Estructura independiente</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-7-2">
-                  <span>7.2. ¿Qué dimensiones aproximadas tiene el espacio disponible? (Largo x Ancho aprox.)</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-7-2" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="text" name="dimensiones_espacio" placeholder="Largo x Ancho (aprox.)">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-7-3">
-                  <span>7.3. ¿El techo / espacio recibe sol durante todo el día?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-7-3" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="exposicion_sol" value="Sí, todo el día"> Sí, todo el día</label>
-                        <label class="option-label"><input type="radio" name="exposicion_sol" value="Mayor parte del día"> Mayor parte del día</label>
-                        <label class="option-label"><input type="radio" name="exposicion_sol" value="Solo algunas horas"> Solo algunas horas</label>
-                        <label class="option-label"><input type="radio" name="exposicion_sol" value="No lo sé"> No lo sé con certeza</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-7-4">
-                  <span>7.4. ¿Existen árboles, edificios o estructuras que generen sombras?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-7-4" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group" data-toggle-target="sombras-detalle-box" data-toggle-value="Sí">
-                        <label class="option-label"><input type="radio" name="presencia_sombras" value="No"> No</label>
-                        <label class="option-label"><input type="radio" name="presencia_sombras" value="Sí"> Sí</label>
-                      </div>
-                      <div id="sombras-detalle-box" class="smooth-collapse">
-                        <div class="smooth-collapse-inner">
-                          <div class="conditional-box">
-                            <input type="text" name="detalles_sombras" placeholder="Especifique cuáles">
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-7-5">
-                  <span>7.5. ¿El techo es de teja, concreto, zinc, termoacústico u otro material?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-7-5" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="text" name="material_techo">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-7-6">
-                  <span>7.6. ¿La estructura está en buenas condiciones para soportar los paneles?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-7-6" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="estado_estructura" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="estado_estructura" value="No estoy seguro"> No estoy seguro</label>
-                        <label class="option-label"><input type="radio" name="estado_estructura" value="Requiere revisión"> Requiere revisión</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-7-7">
-                  <span>7.7. ¿El lugar tiene acceso para transportar e instalar los equipos?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-7-7" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="facilidad_acceso" value="Sí, acceso fácil"> Sí, acceso fácil</label>
-                        <label class="option-label"><input type="radio" name="facilidad_acceso" value="Acceso limitado / dificultoso"> Acceso limitado / dificultoso</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-7-8">
-                  <span>7.8. ¿Tiene fotografías del techo o espacio donde desea realizar la instalación?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-7-8" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="fotos_techo" value="Sí, las enviaré"> Sí, las enviaré</label>
-                        <label class="option-label"><input type="radio" name="fotos_techo" value="No por el momento"> No por el momento</label>
-                      </div>
-                      <label class="option-label" style="margin-top: 10px;">Subir fotos (Opcional):</label>
-                      <input type="file" name="fotos_techo_archivos" accept="image/*" multiple>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-7-9">
-                  <span>7.9. ¿Está dispuesto a instalar una estructura metálica independiente si no cuenta con cubierta disponible?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-7-9" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="estructura_independiente" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="estructura_independiente" value="No"> No</label>
-                        <label class="option-label"><input type="radio" name="estructura_independiente" value="Depende del costo"> Depende del costo</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 8. PRESUPUESTO E INVERSIÓN -->
-      <div class="accordion-section">
-        <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="sec-8">
-          <span>8. PRESUPUESTO E INVERSIÓN</span>
-          <span class="chevron" aria-hidden="true">▾</span>
-        </button>
-        <div id="sec-8" class="smooth-collapse is-open">
-          <div class="smooth-collapse-inner">
-            <div class="section-body">
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-8-1">
-                  <span>8.1. ¿Qué presupuesto tiene destinado para la instalación del sistema solar? ($)</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-8-1" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="number" name="presupuesto_total">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-8-2">
-                  <span>8.2. ¿Cuánto estaría dispuesto a invertir inicialmente? ($)</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-8-2" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="number" name="inversion_inicial">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-8-3">
-                  <span>8.3. ¿Tiene pensado realizar el pago de contado o necesita financiación?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-8-3" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="metodo_pago" value="Contado"> Contado</label>
-                        <label class="option-label"><input type="radio" name="metodo_pago" value="Financiación"> Financiación</label>
-                        <label class="option-label"><input type="radio" name="metodo_pago" value="Parte contado y parte financiación"> Parte contado y parte financiación</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-8-4">
-                  <span>8.4. ¿Estaría dispuesto a realizar la instalación por etapas?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-8-4" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="instalacion_etapas" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="instalacion_etapas" value="No"> No</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-8-5">
-                  <span>8.5. ¿Prefiere una solución económica inicial o una instalación de mayor capacidad que permita futuras ampliaciones?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-8-5" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="enfoque_solucion" value="Económica inicial"> Solución económica inicial</label>
-                        <label class="option-label"><input type="radio" name="enfoque_solucion" value="Mayor capacidad"> Mayor capacidad con posibilidad de ampliación</label>
-                        <label class="option-label"><input type="radio" name="enfoque_solucion" value="Conocer ambas"> Me interesa conocer ambas opciones</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-8-6">
-                  <span>8.6. ¿Tiene alguna cotización anterior con la cual podamos comparar nuestra propuesta?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-8-6" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="cotizacion_previa" value="No"> No</label>
-                        <label class="option-label"><input type="radio" name="cotizacion_previa" value="Sí"> Sí (la puedo compartir)</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 9. EXPECTATIVAS Y TIEMPOS DE INSTALACIÓN -->
-      <div class="accordion-section">
-        <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="sec-9">
-          <span>9. EXPECTATIVAS Y TIEMPOS DE INSTALACIÓN</span>
-          <span class="chevron" aria-hidden="true">▾</span>
-        </button>
-        <div id="sec-9" class="smooth-collapse is-open">
-          <div class="smooth-collapse-inner">
-            <div class="section-body">
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-9-1">
-                  <span>9.1. ¿Para qué fecha le gustaría tener instalado el sistema?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-9-1" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="text" name="fecha_deseada">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-9-2">
-                  <span>9.2. ¿Tiene alguna urgencia o fecha límite?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-9-2" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group" data-toggle-target="urgencia-detalle-box" data-toggle-value="Sí">
-                        <label class="option-label"><input type="radio" name="tiene_urgencia" value="No"> No</label>
-                        <label class="option-label"><input type="radio" name="tiene_urgencia" value="Sí"> Sí</label>
-                      </div>
-                      <div id="urgencia-detalle-box" class="smooth-collapse">
-                        <div class="smooth-collapse-inner">
-                          <div class="conditional-box">
-                            <input type="text" name="detalle_urgencia" placeholder="Especifique fecha límite o detalles">
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-9-3">
-                  <span>9.3. ¿Desea que la instalación incluya paneles, inversor, baterías, protecciones, cableado y estructura?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-9-3" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="alcance_kit" value="Sí, completa"> Sí, instalación completa</label>
-                        <label class="option-label"><input type="radio" name="alcance_kit" value="Solo componentes"> Solo algunos componentes (especificar)</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-9-4">
-                  <span>9.4. ¿Desea que se realice la instalación completa con puesta en marcha y pruebas?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-9-4" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="incluye_puesta_en_marcha" value="Sí"> Sí</label>
-                        <label class="option-label"><input type="radio" name="incluye_puesta_en_marcha" value="No es necesario"> No es necesario</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-9-5">
-                  <span>9.5. ¿Tiene alguna marca de paneles, inversores o baterías de preferencia?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-9-5" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <input type="text" name="marcas_preferencia">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-9-6">
-                  <span>9.6. ¿Le interesa contar con monitoreo de generación y consumo desde el celular?</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-9-6" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <div class="radio-group">
-                        <label class="option-label"><input type="radio" name="monitoreo_movil" value="Sí, es importante"> Sí, es importante</label>
-                        <label class="option-label"><input type="radio" name="monitoreo_movil" value="Me interesa"> Me interesa</label>
-                        <label class="option-label"><input type="radio" name="monitoreo_movil" value="No es prioritario"> No es prioritario</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- INFORMACIÓN ADICIONAL -->
-      <div class="accordion-section">
-        <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="sec-10">
-          <span>INFORMACIÓN ADICIONAL / OBSERVACIONES DEL CLIENTE</span>
-          <span class="chevron" aria-hidden="true">▾</span>
-        </button>
-        <div id="sec-10" class="smooth-collapse is-open">
-          <div class="smooth-collapse-inner">
-            <div class="section-body">
-              <div class="question-card">
-                <button type="button" class="question-trigger" aria-expanded="true" aria-controls="q-10-1">
-                  <span>Comentarios, aclaraciones o envío de fotos de factura, techo o etiquetas</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
-                </button>
-                <div id="q-10-1" class="smooth-collapse is-open">
-                  <div class="smooth-collapse-inner">
-                    <div class="question-body">
-                      <textarea name="observaciones_adicionales" rows="4" placeholder="Escriba aquí sus observaciones adicionales..."></textarea>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <button type="submit" class="btn-submit">Enviar Cuestionario Técnico</button>
-
-    </form>
-  </div>
+  </form>
 
   <script>
-    const setCollapseState = (trigger, open) => {
-      const targetId = trigger.getAttribute('aria-controls');
-      const panel = document.getElementById(targetId);
-      trigger.setAttribute('aria-expanded', String(open));
-      if (panel) {
-        panel.classList.toggle('is-open', open);
+    (function () {
+      const form = document.querySelector('form');
+      const steps = Array.from(document.querySelectorAll('.wizard-step'));
+      const progressEl = document.getElementById('wizard-progress');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnSubmit = document.getElementById('btn-submit');
+      let currentStep = 0;
+
+      function getStepTitle(stepEl) {
+        const legend = stepEl.querySelector('legend');
+        return legend ? legend.textContent.trim() : '';
       }
-    };
 
-    document.querySelectorAll('.accordion-trigger, .question-trigger').forEach((trigger) => {
-      trigger.addEventListener('click', () => {
-        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
-        setCollapseState(trigger, !isExpanded);
+      function showStep(index) {
+        currentStep = Math.max(0, Math.min(index, steps.length - 1));
+
+        steps.forEach((step, idx) => {
+          step.hidden = idx !== currentStep;
+        });
+
+        const title = getStepTitle(steps[currentStep]);
+        progressEl.textContent = 'Punto ' + (currentStep + 1) + ' de ' + steps.length + ': ' + title;
+
+        btnPrev.disabled = currentStep === 0;
+
+        const isLast = currentStep === steps.length - 1;
+        btnNext.hidden = isLast;
+        btnSubmit.hidden = !isLast;
+
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      function validateCurrentStep() {
+        const currentEl = steps[currentStep];
+        const fields = Array.from(currentEl.querySelectorAll('input, select, textarea'));
+        for (const field of fields) {
+          if (!field.checkValidity()) {
+            field.reportValidity();
+            return false;
+          }
+        }
+        return true;
+      }
+
+      btnPrev.addEventListener('click', function () {
+        if (currentStep > 0) {
+          showStep(currentStep - 1);
+        }
       });
-    });
 
-    document.getElementById('expand-all').addEventListener('click', () => {
-      document.querySelectorAll('.accordion-trigger, .question-trigger').forEach((btn) => {
-        setCollapseState(btn, true);
+      btnNext.addEventListener('click', function () {
+        if (validateCurrentStep() && currentStep < steps.length - 1) {
+          showStep(currentStep + 1);
+        }
       });
-    });
 
-    document.getElementById('collapse-all').addEventListener('click', () => {
-      document.querySelectorAll('.accordion-trigger, .question-trigger').forEach((btn) => {
-        setCollapseState(btn, false);
+      form.addEventListener('submit', function (event) {
+        for (let i = 0; i < steps.length; i++) {
+          const fields = Array.from(steps[i].querySelectorAll('input, select, textarea'));
+          for (const field of fields) {
+            if (!field.checkValidity()) {
+              event.preventDefault();
+              showStep(i);
+              field.reportValidity();
+              return;
+            }
+          }
+        }
       });
-    });
 
-    document.querySelectorAll('[data-toggle-target]').forEach((group) => {
-      const targetId = group.getAttribute('data-toggle-target');
-      const expectedValue = group.getAttribute('data-toggle-value');
-      const targetPanel = document.getElementById(targetId);
-
-      if (!targetPanel) return;
-
-      const syncVisibility = () => {
-        const selected = group.querySelector('input[type="radio"]:checked');
-        const shouldOpen = Boolean(selected && selected.value === expectedValue);
-        targetPanel.classList.toggle('is-open', shouldOpen);
-      };
-
-      group.addEventListener('change', syncVisibility);
-      syncVisibility();
-    });
+      showStep(0);
+    })();
   </script>
 
 </body>
